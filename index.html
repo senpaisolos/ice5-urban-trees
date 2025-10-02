@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Urban Trees Visualization</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    svg {
+      display: block;
+      margin: auto;
+      background: #fff;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Urban Trees Dataset Visualization</h1>
+  <svg width="700" height="400"></svg>
+
+  <script>
+    // CSV file URL (replace with your raw GitHub link)
+    const csvUrl = "https://raw.githubusercontent.com/senpaisolos/ice5-urban-trees/main/urban_trees.csv";
+
+    const svg = d3.select("svg"),
+          width = +svg.attr("width"),
+          height = +svg.attr("height");
+
+    d3.csv(csvUrl).then(data => {
+      data.forEach(d => {
+        d.height_m = +d.height_m;
+      });
+
+      // X scale (species)
+      const x = d3.scaleBand()
+        .domain(data.map(d => d.species))
+        .range([50, width - 20])
+        .padding(0.2);
+
+      // Y scale (tree height)
+      const y = d3.scaleLinear()
+        .domain([0, d3.max(data, d => d.height_m)])
+        .nice()
+        .range([height - 50, 20]);
+
+      // Draw bars
+      svg.selectAll("rect")
+        .data(data)
+        .enter().append("rect")
+          .attr("x", d => x(d.species))
+          .attr("y", d => y(d.height_m))
+          .attr("width", x.bandwidth())
+          .attr("height", d => height - 50 - y(d.height_m))
+          .attr("fill", "#3498db");
+
+      // X Axis
+      svg.append("g")
+        .attr("transform", `translate(0,${height - 50})`)
+        .call(d3.axisBottom(x))
+        .selectAll("text")
+          .attr("transform", "rotate(-30)")
+          .style("text-anchor", "end");
+
+      // Y Axis
+      svg.append("g")
+        .attr("transform", "translate(50,0)")
+        .call(d3.axisLeft(y));
+
+      // Title
+      svg.append("text")
+        .attr("x", width / 2)
+        .attr("y", 15)
+        .attr("text-anchor", "middle")
+        .style("font-size", "16px")
+        .text("Tree Heights by Species");
+    });
+  </script>
+</body>
+</html>
