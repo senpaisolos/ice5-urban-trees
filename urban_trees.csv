@@ -1,0 +1,11 @@
+id,species,height_m,circumference_cm,year_planted,borough
+1,Platanus × acerifolia,18.5,210,1998,Downtown
+2,Quercus robur,12.2,135,2005,Northside
+3,Acer platanoides,9.0,85,2012,Eastside
+4,Betula pendula,7.5,60,2018,Westside
+5,Tilia cordata,14.1,150,2001,Downtown
+6,Magnolia grandiflora,6.8,55,2015,Southside
+7,Pinus sylvestris,11.0,110,2007,Northside
+8,Ginkgo biloba,10.5,95,2009,Eastside
+9,Prunus avium,5.4,42,2020,Westside
+10,Ulmus pumila,13.2,140,2003,Southside
